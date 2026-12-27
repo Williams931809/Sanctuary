@@ -9,3 +9,4 @@ CREATE TABLE IF NOT EXISTS audit_log (id INTEGER PRIMARY KEY AUTOINCREMENT, acto
 CREATE INDEX IF NOT EXISTS attendance_user ON attendance(user_id);
 CREATE INDEX IF NOT EXISTS meetings_end ON meetings(ends_at);
 CREATE INDEX IF NOT EXISTS sessions_expiry ON sessions(expires_at);
+

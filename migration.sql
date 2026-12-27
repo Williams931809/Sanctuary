@@ -1,0 +1,15 @@
+ALTER TABLE users ADD COLUMN approved_at INTEGER;
+ALTER TABLE users ADD COLUMN birthday_shared INTEGER NOT NULL DEFAULT 1;
+UPDATE users SET approved_at=created_at WHERE status='approved';
+ALTER TABLE meetings ADD COLUMN location TEXT NOT NULL DEFAULT '';
+ALTER TABLE meetings ADD COLUMN notes TEXT NOT NULL DEFAULT '';
+ALTER TABLE meetings ADD COLUMN cancelled INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE meetings ADD COLUMN roster_frozen INTEGER NOT NULL DEFAULT 0;
+CREATE TABLE IF NOT EXISTS meeting_roster(meeting_id TEXT NOT NULL REFERENCES meetings(id),user_id TEXT NOT NULL REFERENCES users(id),PRIMARY KEY(meeting_id,user_id));
+INSERT OR IGNORE INTO meeting_roster SELECT meeting_id,user_id FROM attendance;
+CREATE TABLE IF NOT EXISTS setup_keys(id INTEGER PRIMARY KEY CHECK(id=1), token_hash TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS reset_codes(token_hash TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id),expires_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS rate_limits(k TEXT PRIMARY KEY,window INTEGER NOT NULL,n INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_attendance_user ON attendance(user_id);
+CREATE INDEX IF NOT EXISTS idx_meeting_end ON meetings(ends_at);
+CREATE INDEX IF NOT EXISTS idx_session_expiry ON sessions(expires_at);

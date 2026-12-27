@@ -1,13 +1,29 @@
 # Sanctuary Unity Attendance
 
-Cloudflare-native meeting attendance and membership management. Sky blue and white mobile-first PWA.
+A Cloudflare-native, mobile-first unit meeting and membership management application. No Sunday service attendance, sample members, Lovable, or client-side database.
 
-## Requirements
-- Separate admin and member authentication; no public admin signup.
-- Admin-controlled self-registration and optional approval; registration hidden after login.
-- Meeting-only scheduling in Africa/Lagos, server-enforced clock-in and scheduled automatic clock-out.
-- Member dashboard, meetings, history, birthdays and profile; admin member management, reports and audit log.
-- Cloudflare Workers, D1 and Cron Triggers. No Lovable dependency.
+## Features
+- One-time private administrator activation; no public administrator signup.
+- Member self-registration with independent open/closed control and optional approval. Signed-in members never see a registration button.
+- Admin member directory, editing, approval/rejection, one-time password recovery, registration settings and audit log.
+- Meeting scheduling in Africa/Lagos (WAT), location/notes, configurable late grace period, and upcoming meeting edit/cancel.
+- Server-enforced clock-in window, duplicate prevention, per-meeting eligibility roster, late arrivals, attendance corrections with reason, exact scheduled automatic clock-out via minute Cron Trigger plus request reconciliation.
+- Real attendance statistics, individual history, attendance register, CSV export (Excel compatible), print/PDF via browser print.
+- Birthday sharing opt-in (day and month only shared), in-app meeting and birthday reminders.
+- Installable PWA, private session cookies, password hashing, role checks, input validation, basic auth rate limits and security headers. No private API responses are cached by the service worker.
 
-## Status
-Initial project specification. Implementation and deployment are pending. Do not use for real member data until authentication, authorization and deployment are tested.
+## Development
+Node 24+. No runtime npm dependencies.
+`npm run build` generates assets.js from HTML/CSS/JS and the base64-encoded app icon data.
+`npm run check` checks JavaScript syntax.
+`npm test` runs the Worker API against an in-memory SQLite D1-compatible test adapter.
+
+## Cloudflare release
+This repository uses the Cloudflare Workers multipart module REST API (no Lovable). Existing deployment: sanctuary-unity-attendance. The Worker requires a D1 binding named DB and a * * * * * cron trigger. Upload worker.js and generated assets.js as ES modules. Configure Workers observability. For a new database, apply schema.sql then migration.sql once; the migration adds columns and tables to the original schema. Do not apply the ALTER statements twice. Existing production schema has the same original table/column names.
+
+For initial administrator activation, generate a high entropy one-time setup code and store only its SHA-256 hex digest in setup_keys(id=1, token_hash). The setup screen is enabled only before an admin exists and deletes the key when used. Never commit setup codes or passwords. Registration starts closed. The administrator can open registration after setup.
+
+A separate email/SMS/push service is not connected. Recovery codes are issued by the administrator and must be shared privately. If an administrator loses their own password, an authorized infrastructure operator can generate a one-time recovery code by storing its digest, user ID and expiration in reset_codes. In-app notifications are generated from meeting/registration/birthday state. No location verification is collected.
+
+## Deployment validation
+Run local API tests, verify the Cloudflare D1 schema, worker deployment, cron schedule, and live public health endpoint (if reachable). Before real onboarding, the administrator should perform acceptance testing with a test member.
