@@ -33,3 +33,11 @@ button[aria-busy="true"]:after{content:"";width:15px;height:15px;border:2px soli
 @media(max-width:800px){.main{padding:19px 14px calc(116px + env(safe-area-inset-bottom));gap:14px}.topbar{height:67px}.stats{gap:10px}.card,.attendance-command{padding:16px;border-radius:20px}.card.stat{padding:14px;min-height:110px}.stat .metric{font-size:27px}.attendance-command h2{font-size:21px}.attendance-command .actions .btn{font-size:12px;min-height:43px;padding:9px 10px;flex:1 1 42%}.mobile-nav{padding:8px 6px max(8px,env(safe-area-inset-bottom))}.hero{border-radius:23px}.modal .card{max-height:86dvh}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 @media print{body{background:white}.card{background:white;border:0;box-shadow:none}.main{animation:none}.attendance-command{display:none}}
+
+/* Member contact information must never compete with actions for horizontal space. */
+#members-list .listrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px}
+#members-list .listrow>.row{min-width:0;align-items:flex-start}
+#members-list .listrow .grow{min-width:0;overflow-wrap:anywhere;word-break:normal}
+#members-list .listrow .actions{max-width:100%;min-width:0;align-items:center;justify-content:flex-end;gap:6px}
+#members-list .listrow .actions>.btn,#members-list .listrow .actions>.pill{white-space:normal;flex:0 0 auto}
+@media(max-width:800px){#members-list .listrow{grid-template-columns:minmax(0,1fr);gap:10px;padding:15px 0}#members-list .listrow .actions{justify-content:flex-start;padding-left:0;flex-wrap:wrap}#members-list .listrow .actions>.btn{min-height:40px;padding:8px 10px}#members-list .listrow .actions>.pill{flex-basis:100%;width:max-content;max-width:100%;justify-self:start}}
