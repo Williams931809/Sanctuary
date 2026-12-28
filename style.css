@@ -6,3 +6,30 @@
 
 /* Keep third-party overlay frames from obstructing the app's navigation. */
 iframe#nl-badge-frame { display: none !important; pointer-events: none !important; }
+
+/* Sanctuary v3: light, glass-inspired workspace with responsive feedback. */
+:root{--blue:#176fa5;--sky:#54c9f2;--navy:#102c49;--ink:#17354b;--muted:#526e84;--light:#f2f7fc;--line:#c9e3f0}
+body{background:radial-gradient(ellipse at 5% 0%,#d4edfa 0%,transparent 47%),radial-gradient(ellipse at 100% 45%,#e5e5fb 0%,transparent 44%),linear-gradient(150deg,#f8fcff,#e9f3fb);background-attachment:fixed}
+.card,.attendance-command{background:linear-gradient(150deg,#ffffffed,#ffffffa8);border:1px solid #ffffffd9;border-radius:23px;box-shadow:0 12px 30px #244e7310,inset 0 1px 0 #fff;padding:20px}
+.card.stat{min-height:112px;padding:16px;background:linear-gradient(145deg,#fffffff0,#f3faffab)}
+.stat .ico-bg{background:linear-gradient(145deg,#d8efff,#eef6ff);box-shadow:inset 0 1px 0 white;color:#126fa5}
+.stat .metric{font-size:31px;margin:10px 0 3px;font-weight:850}
+.topbar,.sidebar,.mobile-nav{background:#f7fcffde;border-color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 4px 20px #163d6210}
+.mobile-nav{border:1px solid #ffffffdf;border-radius:25px 25px 0 0}
+.navbtn{transition:color .16s,background-color .16s,transform .16s}
+.navbtn.active{background:linear-gradient(145deg,#dbf0ff,#edf6ff);color:#075d93;box-shadow:inset 0 1px 0 #fff}
+.btn{background:linear-gradient(145deg,#237fc0,#126699);box-shadow:0 5px 12px #146ba51b;border:1px solid #ffffff26;border-radius:15px;transition:transform .12s,box-shadow .12s,opacity .12s;touch-action:manipulation}
+.btn.secondary,.btn.ghost{box-shadow:none}.btn.secondary{background:#e3f1fc;color:#125e8b}.btn.danger{background:#fbe8ea;color:#a53545;box-shadow:none}.btn.white{background:#fff;color:#075b83}.btn:active:not(:disabled),.navbtn:active{transform:scale(.96)}
+.btn[aria-busy="true"],button[aria-busy="true"]{opacity:.78;cursor:progress}
+button[aria-busy="true"]:after{content:"";width:15px;height:15px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .65s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes enter{from{opacity:.25;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}@keyframes rise{from{opacity:.1;transform:translateY(20px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.main{animation:enter .18s ease-out}.modal{background:#102b486b;backdrop-filter:blur(5px)}.modal .card{animation:rise .2s ease-out;background:linear-gradient(135deg,#fff,#eff8fe);border-radius:25px}.modal .card form{gap:12px}
+.hero{background:radial-gradient(ellipse at 100% 0%,#339ac9 0,transparent 48%),linear-gradient(145deg,#123f68,#176da1);box-shadow:0 14px 30px #1c5b7832;border:1px solid #9eddfa80}
+.attendance-command{background:radial-gradient(ellipse at 95% 5%,#d0ecff,transparent 50%),linear-gradient(140deg,#fff,#edf8ff);display:grid;gap:15px}
+.attendance-command h2{font-size:24px;margin:5px 0}.eyebrow{font-size:10px;letter-spacing:1.6px;font-weight:850;color:#176fa5}.attendance-command .actions .btn{flex:1}
+.field input,.field select,.field textarea,.search{background:#ffffffd6;border-color:#cbdfef;border-radius:13px;transition:border-color .15s,box-shadow .15s}
+.field input:focus,.field select:focus,.field textarea:focus,.search:focus{box-shadow:0 0 0 3px #5cc0ee30;outline:0;border-color:#74bde4}
+#toast.show{animation:enter .15s ease-out;transform:none;left:auto;right:16px;box-shadow:0 14px 30px #163d6233}
+@media(max-width:800px){.main{padding:19px 14px calc(116px + env(safe-area-inset-bottom));gap:14px}.topbar{height:67px}.stats{gap:10px}.card,.attendance-command{padding:16px;border-radius:20px}.card.stat{padding:14px;min-height:110px}.stat .metric{font-size:27px}.attendance-command h2{font-size:21px}.attendance-command .actions .btn{font-size:12px;min-height:43px;padding:9px 10px;flex:1 1 42%}.mobile-nav{padding:8px 6px max(8px,env(safe-area-inset-bottom))}.hero{border-radius:23px}.modal .card{max-height:86dvh}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+@media print{body{background:white}.card{background:white;border:0;box-shadow:none}.main{animation:none}.attendance-command{display:none}}
